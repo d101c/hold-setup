@@ -19,7 +19,7 @@ PYPI = {
     'numpy': '2.5.4',
     'dbus-fast': '5.2.0',
 }
-VOICE_VERSION = '0.6.0'
+VOICE_VERSION = '0.7.0'
 
 
 def pypi(name, version):
