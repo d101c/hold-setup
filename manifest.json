@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-24",
+ "generated": "2026-11-29",
  "python": {
   "tags": [
    "cp312",
@@ -14,9 +14,9 @@
    "voice": [
     {
      "name": "voice_hold_engine-0.6.0-py3-none-any.whl",
-     "url": "https://github.com/d101c/voice-hold/releases/download/v0.9/voice_hold_engine-0.6.0-py3-none-any.whl",
-     "size": 98803,
-     "sha256": "112bf0cbc3f1297193ba7753d22cc08a130775484332f9bb5d31027d856b93ef"
+     "url": "https://files.pythonhosted.org/packages/db/3b/083de8fbff641a4b53d3f72c89ffda71a44f8f6aea2bfab49f484d79195b/voice_hold_engine-0.6.0-py3-none-any.whl",
+     "size": 98798,
+     "sha256": "eda1d01cfcbc62d3008bd008a7858345ff931c1f5ae1d5db0311fafe75a9d273"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
@@ -48,9 +48,9 @@
    "voice": [
     {
      "name": "voice_hold_engine-0.6.0-py3-none-any.whl",
-     "url": "https://github.com/d101c/voice-hold/releases/download/v0.9/voice_hold_engine-0.6.0-py3-none-any.whl",
-     "size": 98803,
-     "sha256": "112bf0cbc3f1297193ba7753d22cc08a130775484332f9bb5d31027d856b93ef"
+     "url": "https://files.pythonhosted.org/packages/db/3b/083de8fbff641a4b53d3f72c89ffda71a44f8f6aea2bfab49f484d79195b/voice_hold_engine-0.6.0-py3-none-any.whl",
+     "size": 98798,
+     "sha256": "eda1d01cfcbc62d3008bd008a7858345ff931c1f5ae1d5db0311fafe75a9d273"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
@@ -82,9 +82,9 @@
    "voice": [
     {
      "name": "voice_hold_engine-0.6.0-py3-none-any.whl",
-     "url": "https://github.com/d101c/voice-hold/releases/download/v0.9/voice_hold_engine-0.6.0-py3-none-any.whl",
-     "size": 98803,
-     "sha256": "112bf0cbc3f1297193ba7753d22cc08a130775484332f9bb5d31027d856b93ef"
+     "url": "https://files.pythonhosted.org/packages/db/3b/083de8fbff641a4b53d3f72c89ffda71a44f8f6aea2bfab49f484d79195b/voice_hold_engine-0.6.0-py3-none-any.whl",
+     "size": 98798,
+     "sha256": "eda1d01cfcbc62d3008bd008a7858345ff931c1f5ae1d5db0311fafe75a9d273"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",

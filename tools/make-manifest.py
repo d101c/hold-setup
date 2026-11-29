@@ -2,11 +2,9 @@
 """Generate manifest.json: everything the in-extension setup assistant
 downloads (URLs, sizes, SHA-256) for each supported Python tag.
 
-PyPI digests come from the PyPI JSON API; our own wheel from the GitHub
-release assets (its SHA-256 is computed from the local dist/ copy); the
-speech models from the constants pinned in voice_hold_engine.models.
+PyPI digests come from the PyPI JSON API, for our own wheel
+(voice-hold-engine) as for its dependencies; the speech models from the constants pinned in voice_hold_engine.models.
 Run from a checkout with ../voice-hold beside it."""
-import hashlib
 import json
 import sys
 import urllib.request
@@ -22,7 +20,6 @@ PYPI = {
     'dbus-fast': '5.2.0',
 }
 VOICE_VERSION = '0.6.0'
-VOICE_RELEASE = 'v0.9'
 
 
 def pypi(name, version):
@@ -47,22 +44,16 @@ def entry(u):
     return {'name': u['filename'], 'url': u['url'], 'size': u['size'], 'sha256': u['digests']['sha256']}
 
 
-def local_wheel(path, url):
-    data = path.read_bytes()
-    return {'name': path.name, 'url': url, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
-
-
 def main():
     sys.path.insert(0, str(DEV / 'voice-hold' / 'engine' / 'src'))
     from voice_hold_engine import models as vm
     urls = {n: pypi(n, v) for n, v in PYPI.items()}
-    voice_whl = DEV / 'voice-hold' / 'engine' / 'dist' / f'voice_hold_engine-{VOICE_VERSION}-py3-none-any.whl'
-    voice_url = f'https://github.com/d101c/voice-hold/releases/download/{VOICE_RELEASE}/{voice_whl.name}'
+    voice = pypi('voice-hold-engine', VOICE_VERSION)
 
     wheels = {}
     for tag in TAGS:
         wheels[tag] = {
-            'voice': [local_wheel(voice_whl, voice_url)] + [entry(pick(urls[n], tag)) for n in ('sherpa-onnx', 'sherpa-onnx-core', 'numpy', 'dbus-fast')],
+            'voice': [entry(pick(voice, tag))] + [entry(pick(urls[n], tag)) for n in ('sherpa-onnx', 'sherpa-onnx-core', 'numpy', 'dbus-fast')],
         }
     models = [
         {'name': vm.ASR_NAME + '.tar.bz2', 'url': vm.RELEASES + vm.ASR_NAME + '.tar.bz2',
