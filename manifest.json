@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-29",
+ "generated": "2026-12-12",
  "python": {
   "tags": [
    "cp312",
@@ -13,10 +13,10 @@
   "cp312": {
    "voice": [
     {
-     "name": "voice_hold_engine-0.7.0-py3-none-any.whl",
-     "url": "https://files.pythonhosted.org/packages/3d/b6/d4cec89827a77457f43c44295c5108d9be7f0a6c6172abd83e2daf07e032/voice_hold_engine-0.7.0-py3-none-any.whl",
-     "size": 95105,
-     "sha256": "f4ff6c85828a3bc2870d47e25d6fce7c90d0d4a3c5341e2393fbd4c39ca0a5d1"
+     "name": "voice_hold_engine-0.7.2-py3-none-any.whl",
+     "url": "https://files.pythonhosted.org/packages/fc/c8/c8e1f61f3c84cbe7d8257639beeb743b1d1f0cb7a269723dbd335446397a/voice_hold_engine-0.7.2-py3-none-any.whl",
+     "size": 95639,
+     "sha256": "72116c2261881cac28910d2d8490c42208ffbffd23784468d054da4004a33c20"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
@@ -47,10 +47,10 @@
   "cp313": {
    "voice": [
     {
-     "name": "voice_hold_engine-0.7.0-py3-none-any.whl",
-     "url": "https://files.pythonhosted.org/packages/3d/b6/d4cec89827a77457f43c44295c5108d9be7f0a6c6172abd83e2daf07e032/voice_hold_engine-0.7.0-py3-none-any.whl",
-     "size": 95105,
-     "sha256": "f4ff6c85828a3bc2870d47e25d6fce7c90d0d4a3c5341e2393fbd4c39ca0a5d1"
+     "name": "voice_hold_engine-0.7.2-py3-none-any.whl",
+     "url": "https://files.pythonhosted.org/packages/fc/c8/c8e1f61f3c84cbe7d8257639beeb743b1d1f0cb7a269723dbd335446397a/voice_hold_engine-0.7.2-py3-none-any.whl",
+     "size": 95639,
+     "sha256": "72116c2261881cac28910d2d8490c42208ffbffd23784468d054da4004a33c20"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
@@ -81,10 +81,10 @@
   "cp314": {
    "voice": [
     {
-     "name": "voice_hold_engine-0.7.0-py3-none-any.whl",
-     "url": "https://files.pythonhosted.org/packages/3d/b6/d4cec89827a77457f43c44295c5108d9be7f0a6c6172abd83e2daf07e032/voice_hold_engine-0.7.0-py3-none-any.whl",
-     "size": 95105,
-     "sha256": "f4ff6c85828a3bc2870d47e25d6fce7c90d0d4a3c5341e2393fbd4c39ca0a5d1"
+     "name": "voice_hold_engine-0.7.2-py3-none-any.whl",
+     "url": "https://files.pythonhosted.org/packages/fc/c8/c8e1f61f3c84cbe7d8257639beeb743b1d1f0cb7a269723dbd335446397a/voice_hold_engine-0.7.2-py3-none-any.whl",
+     "size": 95639,
+     "sha256": "72116c2261881cac28910d2d8490c42208ffbffd23784468d054da4004a33c20"
     },
     {
      "name": "sherpa_onnx-2.0.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
@@ -114,7 +114,7 @@
   }
  },
  "voice": {
-  "version": "0.7.0",
+  "version": "0.7.2",
   "module": "voice_hold_engine",
   "bus_name": "org.griffit.VoiceHold",
   "models": [
