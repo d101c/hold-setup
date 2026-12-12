@@ -55,20 +55,27 @@ def main():
         wheels[tag] = {
             'voice': [entry(pick(voice, tag))] + [entry(pick(urls[n], tag)) for n in ('sherpa-onnx', 'sherpa-onnx-core', 'numpy', 'dbus-fast')],
         }
-    models = [
-        {'name': vm.ASR_NAME + '.tar.bz2', 'url': vm.RELEASES + vm.ASR_NAME + '.tar.bz2',
-         'size': vm.ASR_MODELS[vm.ASR_NAME]['archive_size'], 'sha256': vm.ASR_MODELS[vm.ASR_NAME]['archive_sha256'],
-         'extract': True, 'dir': vm.ASR_NAME},
-        {'name': vm.VAD_FILE, 'url': vm.RELEASES + vm.VAD_FILE, 'size': vm.VAD_SIZE,
-         'sha256': vm.VAD_SHA256, 'extract': False},
-    ]
+    def speech(name):
+        return {'id': name, 'name': name + '.tar.bz2', 'url': vm.RELEASES + name + '.tar.bz2',
+                'size': vm.ASR_MODELS[name]['archive_size'], 'sha256': vm.ASR_MODELS[name]['archive_sha256'],
+                'extract': True, 'dir': name}
+
+    vad = {'name': vm.VAD_FILE, 'url': vm.RELEASES + vm.VAD_FILE, 'size': vm.VAD_SIZE,
+           'sha256': vm.VAD_SHA256, 'extract': False}
+    # `speech`: every model the Installation page offers; the user picks one.
+    # `models` is what a Voice Hold before 0.10 installs: the default model
+    # and the VAD.
+    catalogue = [speech(name) for name in vm.OFFERED]
+    default = {k: v for k, v in speech(vm.ASR_NAME).items() if k != 'id'}
+    models = [default, vad]
 
     manifest = {
         'schema': 1,
         'generated': __import__('time').strftime('%Y-%m-%d'),
         'python': {'tags': TAGS, 'min': '3.12'},
         'wheels': wheels,
-        'voice': {'version': VOICE_VERSION, 'module': 'voice_hold_engine', 'bus_name': 'org.griffit.VoiceHold', 'models': models},
+        'voice': {'version': VOICE_VERSION, 'module': 'voice_hold_engine', 'bus_name': 'org.griffit.VoiceHold', 'models': models,
+                  'speech': catalogue, 'vad': vad},
     }
     (HERE / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
     total = sum(e['size'] for e in wheels['cp314']['voice']) + sum(m['size'] for m in models)
